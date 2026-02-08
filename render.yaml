@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: mcq-mcp-server
+    runtime: python
+    buildCommand: "pip install -r requirements.txt && python pre_download.py"
+    startCommand: "python server.py --transport streamable-http --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: MCQ_EXCEL_PATH
+        value: "sample_mcqs.xlsx"
+      - key: PYTHON_VERSION
+        value: "3.11.0"

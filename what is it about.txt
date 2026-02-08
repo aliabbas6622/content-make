@@ -1,0 +1,192 @@
+AI Coder Task Plan: MCQ-to-Markdown Study Guide Pipeline
+Objective
+
+Build a system that converts an Excel MCQ dataset into topic-wise, Markdown study guides with structured metadata JSON.
+
+Input: Excel with MCQs and topics
+
+Output:
+
+topic_name.md → Markdown notes
+
+topic_name_meta.json → metadata for reference / versioning
+
+Constraints:
+
+Context-safe for ChatGPT
+
+Token-efficient (~20–30 MCQs per topic)
+
+Deduplicates similar MCQs
+
+No pre-stored answers; ChatGPT generates explanations
+
+Step 1: Read Excel MCQs
+
+Task:
+
+Read the Excel file.
+
+Expected columns: Question | OptionA | OptionB | OptionC | OptionD | Topic | ReasoningHint (optional)
+
+Group all MCQs by Topic.
+
+Notes:
+
+Each topic becomes an independent processing unit.
+
+Ignore answers in JSON; ChatGPT will generate them.
+
+Step 2: Deduplicate / Cluster Similar MCQs
+
+Task:
+
+Convert MCQ question text or ReasoningHint to embeddings (e.g., using sentence-transformers).
+
+Cluster similar MCQs using cosine similarity or agglomerative clustering.
+
+Pick 20–30 representative MCQs per topic.
+
+Output:
+
+For each topic: list of representative MCQs (without answers).
+
+Optional: include reasoning_hint to help ChatGPT explain.
+
+Purpose:
+
+Reduce context size while keeping full concept coverage.
+
+Step 3: Build MCP JSON Payload
+
+Task:
+
+For each topic, create JSON like:
+
+{
+  "topic": "Time and Work",
+  "mcq_examples": [
+    {
+      "question": "A can do a work in 10 days, B in 15 days. How long together?",
+      "reasoning_hint": "Use E = work/time, add efficiencies."
+    },
+    ...
+  ],
+  "version": 1
+}
+
+
+Notes:
+
+Keep the JSON minimal (~250–300 tokens per topic).
+
+Include version info for future updates.
+
+Step 4: Generate Markdown via ChatGPT
+
+Task:
+
+Feed topic JSON to ChatGPT once per topic.
+
+ChatGPT prompt:
+
+Generate a Markdown study guide from the given topic JSON.
+Rules:
+1. H1 → Topic name
+2. Bullet points → core ideas, patterns
+3. Code blocks → formulas
+4. Section → Common mistakes / traps
+5. MCQ examples → fenced code blocks with Q/A/Reasoning generated dynamically
+6. Include Worked Examples if reasoning_hint is present
+7. Do not include any text outside Markdown
+
+
+Output:
+
+topic_name.md → ready for Markdown editor
+
+ChatGPT dynamically fills in formulas, patterns, and reasoning
+
+Step 5: Save Metadata JSON
+
+Task:
+
+Save a metadata JSON file per topic:
+
+{
+  "topic": "Time and Work",
+  "mcq_count": 25,
+  "version": 1,
+  "patterns": ["Combined work", "Pipes and cisterns"],
+  "core_ideas": ["Work = efficiency × time", "Efficiency = 1 / time"]
+}
+
+
+Purpose:
+
+Track content
+
+Version control
+
+Serve as reference for future regeneration
+
+Step 6: Store Permanently
+
+Save both .md and .json files under /topics/ folder.
+
+Version each topic (increment when MCQs or patterns are updated).
+
+Optional: integrate with Git for version control.
+
+Step 7: Optional Enhancements
+
+Precompute token count of JSON to ensure ChatGPT context limit safe.
+
+If topic is large, split into subtopics (progressive disclosure).
+
+Include reasoning_hint per MCQ to improve explanation quality.
+
+Ability to update topics when new MCQs are added: re-cluster → regenerate JSON → regenerate Markdown.
+
+Step 8: Deliverables for Each Topic
+
+topic_name.md → Markdown study guide ready for editor
+
+topic_name_meta.json → metadata with versioning and patterns
+
+Optional: JSON used for ChatGPT input stored for reproducibility
+
+Technology Stack Recommendation
+
+Python 3.10+
+
+Libraries: pandas, sentence-transformers, scikit-learn (clustering), json, openai (for ChatGPT API)
+
+MCP server: optional if integrating with a larger retrieval system
+
+Git or local versioning for .md and .json
+
+End-to-End Flow Diagram
+Excel MCQs
+   ↓
+Group by Topic
+   ↓
+Filter/Cluster similar MCQs (20-30 per topic)
+   ↓
+Feed JSON → ChatGPT (ONCE)
+   ↓
+ChatGPT generates:
+  - Core concepts
+  - Formulas
+  - Patterns
+  - Common traps
+  - Worked examples
+   ↓
+Save as:
+  - topic_name.md
+  - topic_name_meta.json
+   ↓
+Store permanently (version controlled)
+
+
+This plan is fully implementable, token-safe, and ready to feed to an AI coder to produce production-quality Python scripts.

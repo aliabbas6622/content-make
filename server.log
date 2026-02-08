@@ -1,0 +1,20 @@
+INFO:mcq_processor:Loaded 2 topics from C:\Users\Lap Heaven\Desktop\MCQs Maker\sample_mcqs.xlsx
+INFO:__main__:DNS rebinding protection disabled (tunnel mode)
+INFO:__main__:Starting MCQ Maker in streamable-http mode on http://0.0.0.0:8000
+[32mINFO[0m:     Started server process [[36m11572[0m]
+[32mINFO[0m:     Waiting for application startup.
+INFO:mcp.server.streamable_http_manager:StreamableHTTP session manager started
+[32mINFO[0m:     Application startup complete.
+[32mINFO[0m:     Uvicorn running on [1mhttp://0.0.0.0:8000[0m (Press CTRL+C to quit)
+INFO:mcp.server.streamable_http_manager:Created new transport with session ID: cace050e08d04288b6e8ea9382fd930e
+INFO:mcp.server.streamable_http_manager:Created new transport with session ID: 5976a22db5d24749aca4ea6bf4a2c9cb
+INFO:mcp.server.lowlevel.server:Processing request of type ListToolsRequest
+INFO:mcp.server.lowlevel.server:Processing request of type ListResourcesRequest
+INFO:mcp.server.streamable_http_manager:Created new transport with session ID: aa5f7c25204e42a69b3ca34e3aca5fd7
+INFO:mcp.server.streamable_http_manager:Created new transport with session ID: 4fd3685ff39948fe992dfb5e2200de54
+INFO:mcp.server.lowlevel.server:Processing request of type ListToolsRequest
+INFO:mcp.server.lowlevel.server:Processing request of type ListResourcesRequest
+INFO:mcp.server.streamable_http_manager:Created new transport with session ID: e338a204c98e476ca76bf6e07d6f690a
+INFO:mcp.server.streamable_http_manager:Created new transport with session ID: 37ee5e21a25644f1b05aed6ae1d5b84f
+INFO:mcp.server.lowlevel.server:Processing request of type ListToolsRequest
+INFO:mcp.server.lowlevel.server:Processing request of type ListResourcesRequest
